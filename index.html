@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mates Arcade: 8 free games to play with friends</title>
-<meta name="description" content="Eight free browser games to play with your mates. Drift racing, sumo cars, prop hunt, mini golf and more. No download.">
+<title>Mates Arcade: 10 free games to play with friends</title>
+<meta name="description" content="Ten free browser games to play with your mates. Football, a building shooter, drift racing, prop hunt, mini golf and more. No download.">
 <meta name="theme-color" content="#10222b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23c'/%3E%3Ccircle cx='11' cy='15' r='4.5' fill='%2310222b'/%3E%3Ccircle cx='21' cy='15' r='4.5' fill='%23ff4a2e'/%3E%3Cpath d='M7 23h18' stroke='%2310222b' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="arcade.css?v=2">
+<link rel="stylesheet" href="arcade.css?v=6">
 </head>
 <body>
 <canvas id="view" tabindex="-1" hidden></canvas>
@@ -15,7 +15,7 @@
 <main id="home">
   <header>
     <h1>Mates Arcade</h1>
-    <p class="tag">8 free games. No download. Bring your mates.</p>
+    <p class="tag">10 free games. No download. Bring your mates.</p>
     <div class="who"><label for="myname">Your name</label> <input id="myname" maxlength="14" autocomplete="off" spellcheck="false"> <button class="plain" data-act="shuffle">Random</button></div>
   </header>
 
@@ -36,9 +36,12 @@
   </div>
 </main>
 
-<div id="sheet" hidden><div class="box" role="dialog" aria-labelledby="sheetname"><img id="sheetimg" alt=""><h2 id="sheetname"></h2><p id="sheethow"></p><button class="go" id="playbtn" data-act="play"></button><p class="hint" id="sheethint"></p><button class="plain" data-act="close">Back</button></div></div>
+<div id="sheet" hidden><div class="box" role="dialog" aria-labelledby="sheetname"><img id="sheetimg" alt=""><h2 id="sheetname"></h2><p id="sheethow"></p><dl id="sheetkeys" hidden></dl><button class="go" id="playbtn" data-act="play"></button><p class="hint" id="sheethint"></p><button class="plain" data-act="close">Back</button></div></div>
 
 <div id="hud" hidden>
+  <div id="ghud"></div>
+  <div id="clickme" hidden>Click to aim with the mouse</div>
+  <div id="rawbtns" hidden></div>
   <div id="dark" hidden></div>
   <div class="mid"><div id="top"></div><div id="sub"></div><div id="items"></div></div>
   <ol id="board"></ol>
@@ -56,8 +59,8 @@
 <div id="results" hidden><div class="box"><h2 id="restitle"></h2><ol id="reslist"></ol><button class="go" data-act="again" id="again">Play again</button><p class="hint" id="reswait">Waiting for the host to pick what's next.</p><button class="plain" data-act="home">All games</button></div></div>
 
 <script src="vendor/three.js"></script><script src="vendor/peerjs.min.js"></script>
-<script src="js/core.js?v=2"></script><script src="js/sound.js?v=2"></script><script src="js/view.js?v=2"></script><script src="js/party.js?v=2"></script>
-<script src="games/sumo.js?v=2"></script><script src="games/props.js?v=2"></script><script src="games/floor.js?v=2"></script><script src="games/heist.js?v=2"></script><script src="games/golf.js?v=2"></script><script src="games/trolley.js?v=2"></script><script src="games/draw.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/core.js?v=6"></script><script src="js/sound.js?v=6"></script><script src="js/view.js?v=6"></script><script src="js/party.js?v=6"></script>
+<script src="games/sumo.js?v=6"></script><script src="games/props.js?v=6"></script><script src="games/floor.js?v=6"></script><script src="games/heist.js?v=6"></script><script src="games/golf.js?v=6"></script><script src="games/trolley.js?v=6"></script><script src="games/draw.js?v=6"></script><script src="games/kick.js?v=6"></script><script src="games/storm.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

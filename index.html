@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mates Arcade: 8 free games to play with friends</title>
+<meta name="description" content="Eight free browser games to play with your mates. Drift racing, sumo cars, prop hunt, mini golf and more. No download.">
+<meta name="theme-color" content="#10222b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23c'/%3E%3Ccircle cx='11' cy='15' r='4.5' fill='%2310222b'/%3E%3Ccircle cx='21' cy='15' r='4.5' fill='%23ff4a2e'/%3E%3Cpath d='M7 23h18' stroke='%2310222b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="arcade.css?v=2">
+</head>
+<body>
+<canvas id="view" tabindex="-1" hidden></canvas>
+
+<main id="home">
+  <header>
+    <h1>Mates Arcade</h1>
+    <p class="tag">8 free games. No download. Bring your mates.</p>
+    <div class="who"><label for="myname">Your name</label> <input id="myname" maxlength="14" autocomplete="off" spellcheck="false"> <button class="plain" data-act="shuffle">Random</button></div>
+  </header>
+
+  <section class="strip" id="partyjoin">
+    <div class="row"><button class="go" data-act="create">Start a party</button><button class="go alt" data-act="showjoin">Join a party</button></div>
+    <div id="partybox" hidden><form id="joinform"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Party code" placeholder="CODE"><button class="go" type="submit">Join</button></form></div>
+    <p id="note" class="hint" role="status"></p>
+    <p class="hint">Up to 8 players. Only join people you know: players connect directly, which can reveal your IP address to them.</p>
+  </section>
+
+  <section class="strip" id="party" hidden>
+    <div class="codebox"><span>Party code</span><div class="code" id="partycode"></div><div class="row"><button class="plain" data-act="copy" id="copybtn">Copy invite link</button><button class="plain" data-act="leave">Leave</button></div></div>
+    <div class="folk"><ul id="people"></ul><p class="hint" id="partymsg" role="status"></p><label id="botsrow"><input type="checkbox" id="bots" checked> Add bots when there are fewer than 4 of you</label></div>
+  </section>
+
+  <div class="grid" id="grid">
+    <a class="card" href="drift/"><img src="img/drift.jpg" alt="" width="480" height="300"><b>Driftmates</b><span>3D drift racing. Has its own party codes.</span></a>
+  </div>
+</main>
+
+<div id="sheet" hidden><div class="box" role="dialog" aria-labelledby="sheetname"><img id="sheetimg" alt=""><h2 id="sheetname"></h2><p id="sheethow"></p><button class="go" id="playbtn" data-act="play"></button><p class="hint" id="sheethint"></p><button class="plain" data-act="close">Back</button></div></div>
+
+<div id="hud" hidden>
+  <div id="dark" hidden></div>
+  <div class="mid"><div id="top"></div><div id="sub"></div><div id="items"></div></div>
+  <ol id="board"></ol>
+  <div id="say" role="status"></div>
+  <div id="toast" role="status"></div>
+  <div class="low"><div id="foot"></div><div id="tip" hidden></div><div class="meter"><i id="charge"></i></div></div>
+  <div id="chat"></div>
+  <button class="pausebtn" data-act="pause" aria-label="Pause">II</button>
+  <div id="touch" hidden><div id="stick"><i id="nub"></i></div><button id="btnb"></button><button id="btna"></button></div>
+  <div id="wait" hidden>Waiting for the other artists…</div>
+</div>
+
+<div id="draw" hidden><div class="box"><canvas id="pad" width="600" height="600" aria-label="Drawing pad"></canvas><div class="tools"><div id="pens"></div><div class="row" id="widths"></div><div class="row"><button class="plain" data-act="undo">Undo</button><button class="plain" data-act="wipe">Clear</button></div><button class="go" data-act="done">Bring it to life</button></div></div></div>
+<div id="pause" hidden><div class="box"><h2>Paused</h2><p class="hint" id="pausenote"></p><button class="go" data-act="resume">Keep playing</button><div class="row"><button class="plain" data-act="sound" id="soundbtn">Sound: on</button><button class="plain" data-act="buttons">On-screen buttons</button></div><button class="plain" data-act="exit">Leave game</button></div></div>
+<div id="results" hidden><div class="box"><h2 id="restitle"></h2><ol id="reslist"></ol><button class="go" data-act="again" id="again">Play again</button><p class="hint" id="reswait">Waiting for the host to pick what's next.</p><button class="plain" data-act="home">All games</button></div></div>
+
+<script src="vendor/three.js"></script><script src="vendor/peerjs.min.js"></script>
+<script src="js/core.js?v=2"></script><script src="js/sound.js?v=2"></script><script src="js/view.js?v=2"></script><script src="js/party.js?v=2"></script>
+<script src="games/sumo.js?v=2"></script><script src="games/props.js?v=2"></script><script src="games/floor.js?v=2"></script><script src="games/heist.js?v=2"></script><script src="games/golf.js?v=2"></script><script src="games/trolley.js?v=2"></script><script src="games/draw.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+</body>
+</html>

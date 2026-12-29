@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Driftmates: drift racing with your mates</title>
+<meta name="description" content="A free 3D drift racing game in your browser. Race bots, chase your best lap, or start a party and race up to 8 friends.">
+<meta name="theme-color" content="#10222b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff4a2e'/%3E%3Cpath d='M6 24C16 24 8 9 26 8M12 26C22 25 15 13 28 13' stroke='%23fff6e6' stroke-width='3.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Driftmates race view"></canvas>
+
+<main id="menu">
+  <a class="home" href="../">← All games</a>
+  <section class="panel" id="s-home">
+    <h1>Drift<br>mates</h1>
+    <p class="tag">Get sideways. Bring your mates.</p>
+    <div class="tracks" id="tracks" role="group" aria-label="Track"></div>
+    <p class="hint" id="track-blurb"></p>
+    <button class="go" data-act="bots">Race the bots</button>
+    <button class="go alt" data-act="party">Party with friends</button>
+    <div class="row">
+      <button class="plain" data-act="trial">Time trial</button>
+      <button class="plain" data-act="garage">Garage</button>
+      <button class="plain" data-act="help">Controls</button>
+    </div>
+  </section>
+
+  <section class="panel" id="s-garage" hidden>
+    <button class="back" data-act="back">← Back</button>
+    <h2>Garage</h2>
+    <p class="hint"><b id="coins">0</b> coins. Earn more by drifting.</p>
+    <h3>Driver name</h3>
+    <div class="namebox"><input id="myname" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Driver name"><button class="plain" data-act="shuffle">Random</button></div>
+    <h3>Body</h3><div class="row" id="bodies"></div>
+    <h3>Paint</h3><div class="swatches" id="paints"></div>
+    <h3>Tyre smoke</h3><div class="swatches" id="smokes"></div>
+    <p class="hint" id="shop-msg" role="status">All cars drive the same. Looks only.</p>
+  </section>
+
+  <section class="panel" id="s-party" hidden>
+    <button class="back" data-act="back">← Back</button>
+    <h2>Party</h2>
+    <button class="go" data-act="create">Start a party</button>
+    <h3>Or join a friend</h3>
+    <form id="joinform"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Party code" placeholder="CODE"><button class="go alt" type="submit">Join</button></form>
+    <p class="hint" id="party-msg" role="status">Parties hold up to 8 players.</p>
+    <p class="hint small">Only join people you know. Party players connect directly to each other's devices, which can reveal your IP address to them.</p>
+  </section>
+
+  <section class="panel" id="s-lobby" hidden>
+    <button class="back" data-act="leave">← Leave party</button>
+    <h3>Party code</h3>
+    <div class="code" id="lobbycode"></div>
+    <button class="plain wide" data-act="copy" id="copybtn">Copy invite link</button>
+    <ul id="players"></ul>
+    <div id="hostbox">
+      <div class="tracks small" id="lobbytracks" role="group" aria-label="Track"></div>
+      <div class="row" id="laps" role="group" aria-label="Laps"></div>
+      <button class="go" data-act="start" id="startbtn">Start race</button>
+    </div>
+    <p class="hint" id="lobby-msg" role="status"></p>
+    <div class="row"><button class="plain" data-act="garage">Change my car</button></div>
+  </section>
+
+  <section class="panel" id="s-help" hidden>
+    <button class="back" data-act="back">← Back</button>
+    <h2>Controls</h2>
+    <dl>
+      <dt>W A S D or arrows</dt><dd>Drive and steer</dd>
+      <dt>Space</dt><dd>Kick into a drift</dd>
+      <dt>E or B</dt><dd>Boost</dd>
+      <dt>R</dt><dd>Back on track</dd>
+      <dt>1 to 4</dt><dd>Quick messages in a party</dd>
+      <dt>M</dt><dd>Sound on or off</dd>
+      <dt>Esc</dt><dd>Pause or leave</dd>
+    </dl>
+    <p class="hint">Turn in, tap Space, then stay on the gas to hold the slide. Drifting fills your boost. Hit a wall and you lose the drift points you haven't banked. On phones, the car accelerates by itself.</p>
+  </section>
+
+  <section class="panel" id="s-results" hidden>
+    <h2 id="res-title">Results</h2>
+    <p class="hint" id="res-sub"></p>
+    <ol id="res-list"></ol>
+    <p class="earn" id="res-earn"></p>
+    <button class="go" data-act="again" id="againbtn">Race again</button>
+    <div class="row"><button class="plain" data-act="exit" id="exitbtn">Main menu</button></div>
+  </section>
+</main>
+
+<div id="hud" hidden>
+  <div class="tl"><div class="pos" id="pos"></div><div class="lap" id="lap"></div><ol id="board"></ol></div>
+  <div class="tr"><canvas id="map" width="150" height="150"></canvas><div class="time" id="time">0:00.00</div><div class="best" id="best"></div></div>
+  <div class="combo" id="combo"><b id="cpts"></b><span id="cmult"></span></div>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="br"><div class="speed"><b id="kmh">0</b> km/h</div><div class="boost"><i id="boost"></i></div><div class="score">Drift <b id="score">0</b></div></div>
+  <div class="emotes" id="emotes"></div>
+  <button class="pausebtn" data-act="pause" aria-label="Pause">II</button>
+  <div id="nokeys" hidden><p>Click the game, then press W to drive.</p><button class="plain" data-act="buttons">Use on-screen buttons</button></div>
+  <div id="touch" hidden>
+    <button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button>
+    <button data-k="brake" aria-label="Brake">Brake</button><button data-k="boost" aria-label="Boost">Boost</button><button data-k="drift" aria-label="Drift">Drift</button>
+  </div>
+</div>
+
+<div id="pause" hidden><div class="panel mini"><h2>Paused</h2><p class="hint" id="pause-note"></p><button class="go" data-act="resume">Keep driving</button><div class="row"><button class="plain" data-act="sound" id="soundbtn">Sound: on</button><button class="plain" data-act="buttons">On-screen buttons</button><button class="plain" data-act="quit">Leave race</button></div></div></div>
+<div id="fatal" hidden></div>
+
+<script src="../vendor/three.js"></script>
+<script src="../vendor/peerjs.min.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/tracks.js?v=4"></script>
+<script src="js/physics.js?v=4"></script>
+<script src="js/world.js?v=4"></script>
+<script src="js/sound.js?v=4"></script>
+<script src="js/net.js?v=4"></script>
+<script src="js/game.js?v=4"></script>
+</body>
+</html>
